@@ -1,2 +1,2 @@
-let { readFileSync, readdirSync, writeFileSync } = require('fs'), INPUT = process.env.MAKEFUN_INPUT_DIR ?? '/input', OUTPUT = process.env.MAKEFUN_OUTPUT_DIR ?? '/output', file = readdirSync(INPUT)[0], rows = readFileSync(INPUT + '/' + file, 'utf8').slice(0, -1).split('\n'), field = (line) => line.split('\t')[1].replace(/\d+/g, (d) => d.padStart(100, 0));
-writeFileSync(OUTPUT + '/' + file.slice(0, -2) + 'out', rows.sort((a, b) => (field(a) > field(b)) - (field(a) < field(b))).join('\n') + '\n');
+let { readFileSync, readdirSync, writeFileSync } = require('fs'), file = readdirSync('/input')[0], rows = readFileSync('/input/' + file, 'utf8').slice(0, -1).split('\n'), field = (line) => line.split('\t')[1].replace(/\d+/g, (n) => n.padStart(100, 0));
+writeFileSync('/output/' + file.slice(0, -2) + 'out', rows.sort((a, b) => (field(a) > field(b)) - (field(a) < field(b))).join('\n') + '\n')
